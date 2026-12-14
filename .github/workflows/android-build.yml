@@ -51,7 +51,17 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Run unit tests and Android lint
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon --console=plain --stacktrace testDebugUnitTest lintDebug 2>&1 | tee gradle-verification.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            while IFS= read -r line; do
+              echo "::error title=Gradle verification detail::$line"
+            done < <(tail -n 20 gradle-verification.log)
+            exit "$result"
+          fi
 
       - name: Run instrumented tests on Android 36
         uses: reactivecircus/android-emulator-runner@v2
