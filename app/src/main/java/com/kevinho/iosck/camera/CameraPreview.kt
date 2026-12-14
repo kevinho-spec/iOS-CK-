@@ -60,6 +60,7 @@ private class Camera2PreviewController(
     private var cameraHandler: Handler? = null
     private var cameraDevice: CameraDevice? = null
     private var captureSession: CameraCaptureSession? = null
+    private var previewSurface: Surface? = null
     private var previewSize: android.util.Size? = null
     private var active = false
 
@@ -168,6 +169,7 @@ private class Camera2PreviewController(
         val size = previewSize ?: return
         texture.setDefaultBufferSize(size.width, size.height)
         val surface = Surface(texture)
+        previewSurface = surface
         try {
             val request = camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
                 addTarget(surface)
@@ -178,7 +180,7 @@ private class Camera2PreviewController(
                 override fun onConfigured(session: CameraCaptureSession) {
                     if (!active) {
                         session.close()
-                        surface.release()
+                        releasePreviewSurface(surface)
                         return
                     }
                     captureSession = session
@@ -191,12 +193,12 @@ private class Camera2PreviewController(
 
                 override fun onConfigureFailed(session: CameraCaptureSession) {
                     session.close()
-                    surface.release()
+                    releasePreviewSurface(surface)
                     reportError("Camera preview configuration failed.")
                 }
             }, cameraHandler)
         } catch (failure: Exception) {
-            surface.release()
+            releasePreviewSurface(surface)
             reportError(failure.localizedMessage ?: "Unable to create camera preview.")
         }
     }
@@ -227,10 +229,16 @@ private class Camera2PreviewController(
         }
     }
 
+    private fun releasePreviewSurface(surface: Surface) {
+        if (previewSurface === surface) previewSurface = null
+        runCatching { surface.release() }
+    }
+
     private fun closeCamera() {
         runCatching { captureSession?.stopRepeating() }
         runCatching { captureSession?.close() }
         captureSession = null
+        previewSurface?.let(::releasePreviewSurface)
         runCatching { cameraDevice?.close() }
         cameraDevice = null
     }

@@ -16,7 +16,11 @@ class Camera2CapabilityReader(context: Context) {
     fun read(): List<CameraCapabilities> = manager.cameraIdList.mapNotNull { id ->
         runCatching {
             val characteristics = manager.getCameraCharacteristics(id)
-            val zoom = characteristics.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE)
+            val zoom = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                characteristics.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE)
+            } else {
+                null
+            }
             CameraCapabilities(
                 cameraId = id,
                 hardwareLevel = characteristics.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)
