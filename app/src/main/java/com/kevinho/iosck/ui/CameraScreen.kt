@@ -33,8 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,7 +55,7 @@ fun CameraScreen() {
     var gridEnabled by remember { mutableStateOf(true) }
     var useFrontCamera by remember { mutableStateOf(false) }
     var selectedMode by remember { mutableStateOf(CaptureMode.PHOTO) }
-    var zoom by remember { mutableStateOf("1×") }
+    var zoom by remember { mutableStateOf("2×") }
     var cameraError by remember { mutableStateOf<String?>(null) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -178,33 +176,36 @@ private fun CameraTopBar(onUnsupported: (String) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(82.dp)
+            .height(136.dp)
             .background(Color.Black)
-            .padding(horizontal = 28.dp),
+            .padding(horizontal = 28.dp)
+            .padding(top = 54.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clickable { onUnsupported("HEIF output is not wired up yet.") }) {
-            Text("HEIF", color = SoftWhite, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text("HEIF", color = SoftWhite, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Text("24", color = Muted, fontSize = 10.sp)
         }
-        Spacer(Modifier.width(24.dp))
-        TopGlyph("⚡", "Flash", onUnsupported)
-        Spacer(Modifier.width(22.dp))
-        TopGlyph("◎", "Live", onUnsupported)
-        Spacer(Modifier.width(22.dp))
-        TopGlyph("☾", "Night", onUnsupported)
+        Spacer(Modifier.width(18.dp))
+        TopGlyph(CameraGlyphName.FLASH_AUTO, "Flash", onUnsupported)
+        Spacer(Modifier.width(18.dp))
+        TopGlyph(CameraGlyphName.LIVE_AUTO, "Live", onUnsupported)
+        Spacer(Modifier.width(18.dp))
+        TopGlyph(CameraGlyphName.NIGHT, "Night", onUnsupported)
     }
 }
 
 @Composable
-private fun TopGlyph(symbol: String, feature: String, onUnsupported: (String) -> Unit) {
-    Text(
-        symbol,
-        color = SoftWhite,
-        fontSize = 20.sp,
-        modifier = Modifier.clickable { onUnsupported("$feature controls are not implemented in this foundation build.") },
-    )
+private fun TopGlyph(glyph: CameraGlyphName, feature: String, onUnsupported: (String) -> Unit) {
+    Box(
+        modifier = Modifier.size(21.dp).clickable {
+            onUnsupported("$feature controls are not implemented in this foundation build.")
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        CameraGlyph(glyph, SoftWhite, Modifier.fillMaxSize())
+    }
 }
 
 @Composable
@@ -275,9 +276,9 @@ private fun CameraControls(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            RoundControl(symbol = "ƒ", onClick = onEffects)
+            RoundControl(glyph = CameraGlyphName.EFFECTS, onClick = onEffects)
             ShutterButton(onClick = onShutter)
-            RoundControl(symbol = "⠿", onClick = onSettings)
+            RoundControl(glyph = CameraGlyphName.MORE, onClick = onSettings)
         }
         Row(
             modifier = Modifier.fillMaxWidth().height(78.dp),
@@ -308,18 +309,18 @@ private fun CameraControls(
                     )
                 }
             }
-            RoundControl(symbol = "⟳", onClick = onSwitchCamera)
+            RoundControl(glyph = CameraGlyphName.FLIP, onClick = onSwitchCamera)
         }
     }
 }
 
 @Composable
-private fun RoundControl(symbol: String, onClick: () -> Unit) {
+private fun RoundControl(glyph: CameraGlyphName, onClick: () -> Unit) {
     Box(
         modifier = Modifier.size(54.dp).clip(CircleShape).background(Color(0xFF171717)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(symbol, color = SoftWhite, fontSize = 23.sp)
+        CameraGlyph(glyph, SoftWhite, Modifier.size(24.dp))
     }
 }
 
@@ -348,17 +349,17 @@ private fun GalleryPreview(onClick: () -> Unit) {
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text("▦", color = SoftWhite, fontSize = 20.sp)
+        GalleryThumbnail(Modifier.fillMaxSize())
     }
 }
 
-private data class SettingItem(val title: String, val icon: String)
+private data class SettingItem(val title: String, val glyph: CameraGlyphName?)
 
 private val settingRows = listOf(
-    listOf(SettingItem("FLASH", "⚡"), SettingItem("DEPTH", "〽"), SettingItem("LIVE", "◎")),
-    listOf(SettingItem("TIMER", "◴"), SettingItem("EXPOSURE", "±"), SettingItem("STYLES", "⠿")),
-    listOf(SettingItem("ASPECT", "4:3"), SettingItem("NIGHT MODE", "☾"), SettingItem("GRID", "#")),
-    listOf(SettingItem("LEVEL", "⊖"), SettingItem("FORMAT", "HEIF\n24")),
+    listOf(SettingItem("FLASH", CameraGlyphName.FLASH_AUTO), SettingItem("DEPTH", CameraGlyphName.DEPTH), SettingItem("LIVE", CameraGlyphName.LIVE_AUTO)),
+    listOf(SettingItem("TIMER", CameraGlyphName.TIMER), SettingItem("EXPOSURE", CameraGlyphName.EXPOSURE), SettingItem("STYLES", CameraGlyphName.STYLES)),
+    listOf(SettingItem("ASPECT", CameraGlyphName.ASPECT), SettingItem("NIGHT MODE", CameraGlyphName.NIGHT), SettingItem("GRID", CameraGlyphName.GRID)),
+    listOf(SettingItem("LEVEL", CameraGlyphName.LEVEL), SettingItem("FORMAT", null)),
 )
 
 @Composable
@@ -373,7 +374,7 @@ private fun SettingsPanel(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
-            .background(Color(0xF21D1D1F))
+            .background(Color(0xB81D1D1F))
             .padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 20.dp),
         verticalArrangement = Arrangement.SpaceEvenly,
     ) {
@@ -392,7 +393,7 @@ private fun SettingsPanel(
                 row.forEach { item ->
                     SettingButton(
                         item = item,
-                        selected = item.title == "GRID" && gridEnabled,
+                        selected = (item.title == "GRID" && gridEnabled) || item.title == "LEVEL",
                         onClick = {
                             if (item.title == "GRID") onGridToggle()
                             else onUnsupported("${item.title.lowercase().replaceFirstChar { it.uppercase() }} is an interface placeholder and is not connected to camera controls yet.")
@@ -421,19 +422,20 @@ private fun SettingButton(item: SettingItem, selected: Boolean, onClick: () -> U
                 .then(if (selected) Modifier.border(1.dp, Accent.copy(alpha = 0.7f), CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
-            if (item.title == "LEVEL") {
-                Canvas(Modifier.size(35.dp)) {
-                    drawLine(if (selected) Accent else Muted, androidx.compose.ui.geometry.Offset(0f, size.height / 2f), androidx.compose.ui.geometry.Offset(size.width, size.height / 2f), 2.dp.toPx(), cap = StrokeCap.Round)
-                    drawCircle(if (selected) Accent else Muted, radius = size.height / 2.6f, style = Stroke(width = 2.dp.toPx()))
-                }
-            } else {
+            if (item.title == "FORMAT") {
                 Text(
-                    item.icon,
-                    color = if (selected) Accent else SoftWhite,
-                    fontSize = if (item.title == "FORMAT") 13.sp else 25.sp,
+                    text = "HEIF\n24",
+                    color = SoftWhite,
+                    fontSize = 13.sp,
                     lineHeight = 15.sp,
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
+                )
+            } else {
+                CameraGlyph(
+                    name = requireNotNull(item.glyph),
+                    tint = if (selected) Accent else SoftWhite,
+                    modifier = Modifier.size(if (item.title == "LEVEL") 38.dp else 32.dp),
                 )
             }
         }
