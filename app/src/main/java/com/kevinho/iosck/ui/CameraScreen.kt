@@ -292,7 +292,7 @@ private fun CameraControls(
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                listOf(CaptureMode.VIDEO, CaptureMode.PHOTO, CaptureMode.PORTRAIT).forEach { mode ->
+                listOf(CaptureMode.VIDEO, CaptureMode.PHOTO, CaptureMode.SIRI).forEach { mode ->
                     val isSelected = mode == selectedMode
                     Text(
                         text = mode.label,
