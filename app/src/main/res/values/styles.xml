@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.IOSCK" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/ck_yellow</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/ck_black</item>
+        <item name="android:navigationBarColor">@color/ck_black</item>
+        <item name="android:statusBarColor">@color/ck_black</item>
+    </style>
+
+    <style name="Theme.IOSCK.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ck_black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_camera</item>
+        <item name="postSplashScreenTheme">@style/Theme.IOSCK</item>
+    </style>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">iOS CK</string>
+    <string name="camera_permission_title">Camera access needed</string>
+    <string name="camera_permission_message">iOS CK needs camera access to show the live viewfinder.</string>
+</resources>
