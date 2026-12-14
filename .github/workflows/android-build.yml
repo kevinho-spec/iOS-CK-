@@ -44,8 +44,8 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses >/dev/null
 
-      - name: Install Android 36 build and emulator packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+      - name: Install Android SDK 36 build packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
@@ -68,15 +68,6 @@ jobs:
             echo "$diagnostics" >> "$GITHUB_STEP_SUMMARY"
             exit "$result"
           fi
-
-      - name: Run instrumented tests on Android 35 emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          disable-animations: true
-          script: ./gradlew --no-daemon connectedDebugAndroidTest
 
       - name: Assemble debug APK
         run: ./gradlew --no-daemon assembleDebug

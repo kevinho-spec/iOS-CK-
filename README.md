@@ -45,7 +45,7 @@ Para instalar con un dispositivo conectado y `adb` habilitado:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-La compilación de depuración usa el sufijo de paquete `.debug`; una compilación release usa el `applicationId` especificado. La versión inicial no está firmada para distribución en Play Store.
+La compilación de depuración usa el sufijo de paquete `.debug`; una compilación release usa el `applicationId` especificado. La versión inicial no está firmada para distribución en Play Store. La infraestructura AndroidX para pruebas instrumentadas queda preparada; la compilación automática ejecuta las pruebas unitarias y Lint. No se ejecutan pruebas instrumentadas en Actions todavía: los emuladores Android 35/36 no completaron el arranque en esta sesión.
 
 ## Estructura
 
@@ -71,7 +71,7 @@ La pantalla implementa un visor inmersivo oscuro, barra superior de formato/cont
 
 ## Automatización GitHub Actions
 
-`.github/workflows/android-build.yml` ejecuta unit tests, Android Lint, pruebas instrumentadas en un emulador Android 35 (compilación/target 36) y `assembleDebug` con JDK 21; renombra una copia a `iOS-CK.apk`, verifica que el archivo no esté vacío y lo publica como artefacto `iOS-CK-APK` durante 14 días. Se ejecuta con push a `main`, pull requests y manualmente desde Actions. No crea Releases ni requiere secretos para compilar.
+`.github/workflows/android-build.yml` ejecuta unit tests, Android Lint y `assembleDebug` con JDK 21; renombra una copia a `iOS-CK.apk`, verifica que el archivo no esté vacío y lo publica como artefacto `iOS-CK-APK` durante 14 días. Se ejecuta con push a `main`, pull requests y manualmente desde Actions. No crea Releases ni requiere secretos para compilar.
 
 ## Próximas fases sugeridas
 
