@@ -1,7 +1,7 @@
 package com.kevinho.iosck.ui.model
 
 enum class CaptureMode(val label: String) {
-    VIDEO("VIDEO"), PHOTO("PHOTO"), PORTRAIT("PORTRAIT"),
+    VIDEO("VIDEO"), PHOTO("PHOTO"), SIRI("SIRI"),
 }
 
 data class CameraUiState(

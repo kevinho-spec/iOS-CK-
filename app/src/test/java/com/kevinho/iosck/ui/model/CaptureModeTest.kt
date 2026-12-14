@@ -11,6 +11,6 @@ class CaptureModeTest {
 
     @Test
     fun modesExposeStableLabels() {
-        assertEquals(listOf("VIDEO", "PHOTO", "PORTRAIT"), CaptureMode.entries.map { it.label })
+        assertEquals(listOf("VIDEO", "PHOTO", "SIRI"), CaptureMode.entries.map { it.label })
     }
 }

@@ -67,7 +67,7 @@ app/src/main/java/com/kevinho/iosck/
 
 ## Interfaz
 
-La pantalla implementa un visor inmersivo oscuro, barra superior de formato/controles, cuadrícula 3×3, selector visual de zoom, disparador, modos Photo/Video/Portrait y panel expandido con controles dispuestos según la referencia adjunta. Los recursos gráficos son originales; no se incluyen imágenes ni recursos de Apple. La interfaz conserva el idioma y jerarquía visual de la referencia, pero no pretende ser una reproducción de software de Apple.
+La pantalla implementa un visor inmersivo oscuro, barra superior de formato/controles, cuadrícula 3×3, selector visual de zoom, disparador, modos Video/Photo/Siri y panel expandido con controles dispuestos según la referencia adjunta. Los recursos gráficos son originales; no se incluyen imágenes ni recursos de Apple. La interfaz conserva el idioma y jerarquía visual de la referencia, pero no pretende ser una reproducción de software de Apple.
 
 ## Automatización GitHub Actions
 
