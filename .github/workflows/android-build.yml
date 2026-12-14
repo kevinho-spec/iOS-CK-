@@ -61,7 +61,7 @@ jobs:
               echo "--- Lint report ---" >> gradle-verification.log
               cat app/build/reports/lint-results-debug.txt >> gradle-verification.log
             fi
-            diagnostics="$(grep -iE 'error|fatal|lint found|execution failed|what went wrong|could not resolve|could not find|no matching variant' gradle-verification.log | tail -n 18 | paste -sd ' ' -)"
+            diagnostics="$(grep -iE 'error|fatal|lint found|execution failed|what went wrong|could not resolve|could not find|no matching variant|e: |unresolved reference|type mismatch|expecting|overload resolution ambiguity|none of the following' gradle-verification.log | tail -n 18 | paste -sd ' ' -)"
             if [ -z "$diagnostics" ]; then diagnostics="$(tail -n 8 gradle-verification.log | paste -sd ' ' -)"; fi
             echo "::error title=Gradle verification failed::$diagnostics"
             echo "## Gradle verification failure" >> "$GITHUB_STEP_SUMMARY"
