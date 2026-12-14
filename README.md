@@ -71,7 +71,7 @@ La pantalla implementa un visor inmersivo oscuro, barra superior de formato/cont
 
 ## Automatización GitHub Actions
 
-`.github/workflows/android-build.yml` ejecuta unit tests, Android Lint, pruebas instrumentadas en un emulador Android 36 y `assembleDebug` con JDK 21; renombra una copia a `iOS-CK.apk`, verifica que el archivo no esté vacío y lo publica como artefacto `iOS-CK-APK` durante 14 días. Se ejecuta con push a `main`, pull requests y manualmente desde Actions. No crea Releases ni requiere secretos para compilar.
+`.github/workflows/android-build.yml` ejecuta unit tests, Android Lint, pruebas instrumentadas en un emulador Android 35 (compilación/target 36) y `assembleDebug` con JDK 21; renombra una copia a `iOS-CK.apk`, verifica que el archivo no esté vacío y lo publica como artefacto `iOS-CK-APK` durante 14 días. Se ejecuta con push a `main`, pull requests y manualmente desde Actions. No crea Releases ni requiere secretos para compilar.
 
 ## Próximas fases sugeridas
 
